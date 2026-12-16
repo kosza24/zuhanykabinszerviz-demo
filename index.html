@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="googlebot" content="noindex, nofollow">
+  <title>Zuhanykabinszerviz ügybejelentő</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="fejlec">
+  <div class="keret fejlec__belso">
+    <span class="fejlec__nev">Zuhanykabinszerviz</span>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="keret">
+    <p class="hero__morzsa">Szerviz / Ügybejelentés</p>
+    <h1>Szervizbejelentés</h1>
+  </div>
+</section>
+
+<main class="keret">
+  <section class="bevezeto">
+    <p>Válassza ki, miben segíthetünk, majd töltse ki az űrlapot. A bejelentést követően visszaigazoló e-mailt küldünk, és szervizes kollégánk felveszi Önnel a kapcsolatot.</p>
+  </section>
+
+  <div class="elrendezes">
+
+    <div class="elrendezes__fo">
+      <!-- ── Szervizdíjak ─────────────────────────────────── -->
+      <section class="arlista" id="arlista">
+        <h2 class="arlista__cim">Szervizdíjak</h2>
+        <p class="arlista__allapot" id="arlista-allapot">Árak betöltése…</p>
+        <ul class="arlista__sorok" id="arlista-sorok"></ul>
+        <p class="arlista__megjegyzes" id="arlista-labjegyzet" hidden></p>
+        <p class="arlista__megjegyzes" id="arlista-ervenyesseg" hidden></p>
+      </section>
+
+      <!-- ── Űrlap ─────────────────────────────────────────── -->
+      <form id="urlap" novalidate>
+
+        <fieldset class="blokk">
+          <legend class="blokk__cim"><span class="lepes">1</span> A bejelentés típusa</legend>
+          <div class="tipusok" id="tipusok">
+            <label class="tipus">
+              <input type="radio" name="tipus" value="altalanos">
+              <span class="tipus__nev">Általános megkeresés</span>
+              <span class="tipus__leiras">Kérdése van, vagy nem tudja, melyik kategória illik az igényéhez.</span>
+            </label>
+            <label class="tipus">
+              <input type="radio" name="tipus" value="beuzemeles">
+              <span class="tipus__nev">Beüzemelés</span>
+              <span class="tipus__leiras">Zuhanykabin, zuhanyajtó vagy kádparaván beszerelése.</span>
+            </label>
+            <label class="tipus">
+              <input type="radio" name="tipus" value="felmeres">
+              <span class="tipus__nev">Helyszíni felmérés</span>
+              <span class="tipus__leiras">Egyedi méretű termék felmérése a helyszínen.</span>
+            </label>
+            <label class="tipus">
+              <input type="radio" name="tipus" value="reklamacio">
+              <span class="tipus__nev">Reklamáció / garancia</span>
+              <span class="tipus__leiras">Hibás vagy sérült termék, garanciális probléma.</span>
+            </label>
+            <label class="tipus">
+              <input type="radio" name="tipus" value="javitas">
+              <span class="tipus__nev">Javítás</span>
+              <span class="tipus__leiras">Meglévő termék javítása, hibaelhárítás.</span>
+            </label>
+          </div>
+          <p class="hiba" data-hiba="tipus" hidden></p>
+        </fieldset>
+
+        <div id="mezok" hidden>
+
+          <fieldset class="blokk">
+            <legend class="blokk__cim"><span class="lepes">2</span> Elérhetőségek</legend>
+            <div class="racs">
+              <div class="mezo racs__teljes">
+                <label for="nev">Név <span class="kotelezo">*</span></label>
+                <input id="nev" name="nev" type="text" autocomplete="name" required>
+                <p class="hiba" data-hiba="nev" hidden></p>
+              </div>
+              <div class="mezo">
+                <label for="email">E-mail cím <span class="kotelezo">*</span></label>
+                <input id="email" name="email" type="email" autocomplete="email" required>
+                <p class="hiba" data-hiba="email" hidden></p>
+              </div>
+              <div class="mezo">
+                <label for="telefon">Telefonszám <span class="kotelezo">*</span></label>
+                <input id="telefon" name="telefon" type="tel" autocomplete="tel" placeholder="+36 30 123 4567" required>
+                <p class="hiba" data-hiba="telefon" hidden></p>
+              </div>
+              <div class="mezo racs__irsz">
+                <label for="irsz">Irányítószám <span class="kotelezo">*</span></label>
+                <input id="irsz" name="irsz" type="text" inputmode="numeric" maxlength="4" autocomplete="postal-code" required>
+                <p class="hiba" data-hiba="irsz" hidden></p>
+              </div>
+              <div class="mezo">
+                <label for="varos">Város <span class="kotelezo">*</span></label>
+                <input id="varos" name="varos" type="text" autocomplete="address-level2" required>
+                <p class="hiba" data-hiba="varos" hidden></p>
+              </div>
+              <div class="mezo racs__teljes">
+                <label for="cim">Cím (utca, házszám) <span class="kotelezo">*</span></label>
+                <input id="cim" name="cim" type="text" autocomplete="street-address" required>
+                <p class="hiba" data-hiba="cim" hidden></p>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="blokk">
+            <legend class="blokk__cim"><span class="lepes">3</span> <span id="reszletek-cim">A bejelentés részletei</span></legend>
+
+            <!-- Beüzemelés -->
+            <fieldset class="tipusresz" data-tipus="beuzemeles" hidden disabled>
+              <div class="mezo">
+                <label for="termekek">Beépítendő termék(ek)</label>
+                <textarea id="termekek" name="termekek" rows="3" placeholder="Pl. zuhanykabin, zuhanyajtó, kádparaván megnevezése, mérete, kivitele…"></textarea>
+              </div>
+
+              <div class="mezo">
+                <span class="mezo__cim">Beépítés típusa</span>
+                <div class="valasztok">
+                  <label class="valaszto"><input type="radio" name="beepites_tipusa" value="zuhanytálcára"> zuhanytálcára</label>
+                  <label class="valaszto"><input type="radio" name="beepites_tipusa" value="padkára"> padkára</label>
+                  <label class="valaszto"><input type="radio" name="beepites_tipusa" value="burkolt/lejtett padlóra"> burkolt/lejtett padlóra</label>
+                </div>
+              </div>
+
+              <div class="mezo">
+                <span class="mezo__cim">Ellenőrző lista</span>
+                <p class="sugo">Kérjük, pipálja be, ami a helyszínen már teljesül.</p>
+                <div class="valasztok valasztok--oszlop">
+                  <label class="valaszto"><input type="checkbox" name="ellenorzo_lista" value="A falak és a padlóburkolás elkészült"> A falak és a padlóburkolás elkészült</label>
+                  <label class="valaszto"><input type="checkbox" name="ellenorzo_lista" value="A burkolt/vízzáró felület függőleges"> A burkolt/vízzáró felület függőleges</label>
+                  <label class="valaszto"><input type="checkbox" name="ellenorzo_lista" value="A felület eltérése legfeljebb kb. ±1 cm"> A felület eltérése legfeljebb kb. ±1 cm</label>
+                  <label class="valaszto"><input type="checkbox" name="ellenorzo_lista" value="A padló vagy zuhanytálca vízszintes"> A padló vagy zuhanytálca vízszintes</label>
+                  <label class="valaszto"><input type="checkbox" name="ellenorzo_lista" value="A zuhanytálca felső élei vízszintesek"> A zuhanytálca felső élei vízszintesek</label>
+                  <label class="valaszto"><input type="checkbox" name="ellenorzo_lista" value="A burkolat nincs ráengedve/ráburkolva a zuhanytálca peremére"> A burkolat nincs ráengedve/ráburkolva a zuhanytálca peremére</label>
+                  <label class="valaszto"><input type="checkbox" name="ellenorzo_lista" value="A fal és a tálca között megfelelő szigetelés van"> A fal és a tálca között megfelelő szigetelés van</label>
+                  <label class="valaszto"><input type="checkbox" name="ellenorzo_lista" value="A tálca alatti/mögötti burkolás feltételei adottak"> A tálca alatti/mögötti burkolás feltételei adottak</label>
+                </div>
+              </div>
+
+              <div class="mezo">
+                <span class="mezo__cim">Vízvezeték kiállások</span>
+                <div class="valasztok valasztok--oszlop">
+                  <label class="valaszto"><input type="checkbox" name="vizvezetek" value="40/50 mm lefolyó biztosított"> 40/50 mm lefolyó biztosított</label>
+                  <label class="valaszto"><input type="checkbox" name="vizvezetek" value="Alacsony tálcánál szifonhely biztosított"> Alacsony tálcánál szifonhely biztosított</label>
+                  <label class="valaszto"><input type="checkbox" name="vizvezetek" value="A szükséges műszaki paraméterek biztosítottak"> A szükséges műszaki paraméterek biztosítottak</label>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Helyszíni felmérés -->
+            <fieldset class="tipusresz" data-tipus="felmeres" hidden disabled>
+              <div class="mezo">
+                <label for="felmerendo">Mit szeretne felméretni?</label>
+                <textarea id="felmerendo" name="felmerendo" rows="3" placeholder="Ha ismert, megadhatja a termék nevét, méretét és gyártóját is."></textarea>
+              </div>
+            </fieldset>
+
+            <!-- Reklamáció -->
+            <fieldset class="tipusresz" data-tipus="reklamacio" hidden disabled>
+              <p class="tajekoztato">A beküldés nem jelenti a garanciális jogosultság automatikus elismerését. Kérjük, írja le, amit tud, és lehetőség szerint csatoljon fényképet.</p>
+              <div class="racs">
+                <div class="mezo">
+                  <label for="gyarto">Gyártó</label>
+                  <input id="gyarto" name="gyarto" type="text">
+                </div>
+                <div class="mezo">
+                  <label for="termektipus">Terméktípus</label>
+                  <input id="termektipus" name="termektipus" type="text">
+                </div>
+                <div class="mezo">
+                  <label for="termekazonosito">Termékazonosító <span class="opcionalis">(ha ismert)</span></label>
+                  <input id="termekazonosito" name="termekazonosito" type="text">
+                </div>
+                <div class="mezo">
+                  <label for="vasarlas">Vásárlás / beépítés adatai</label>
+                  <input id="vasarlas" name="vasarlas" type="text" placeholder="Pl. hol és mikor vásárolta">
+                </div>
+                <div class="mezo racs__teljes">
+                  <label for="hibaleiras-r">Részletes hibaleírás</label>
+                  <textarea id="hibaleiras-r" name="hibaleiras" rows="4"></textarea>
+                </div>
+              </div>
+            </fieldset>
+
+            <!-- Javítás -->
+            <fieldset class="tipusresz" data-tipus="javitas" hidden disabled>
+              <div class="mezo">
+                <label for="hibaleiras-j">Tapasztalt hiba, probléma leírása <span class="kotelezo">*</span></label>
+                <textarea id="hibaleiras-j" name="hibaleiras" rows="4" required></textarea>
+                <p class="hiba" data-hiba="hibaleiras" hidden></p>
+              </div>
+              <p class="tajekoztato">A javítási igény előzetes bejelentés. A pontos munkatartalom és költség egyeztetés alapján határozható meg.</p>
+            </fieldset>
+
+            <div class="mezo">
+              <label for="megjegyzes">Megjegyzés, egyéb információk <span class="kotelezo" id="megjegyzes-csillag" hidden>*</span></label>
+              <textarea id="megjegyzes" name="megjegyzes" rows="4"></textarea>
+              <p class="hiba" data-hiba="megjegyzes" hidden></p>
+            </div>
+
+            <div class="mezo">
+              <span class="mezo__cim">Helyszíni képek, dokumentumok</span>
+              <p class="sugo">Legfeljebb 3 fájl (JPG, PNG, HEIC vagy PDF), fájlonként max. 10 MB, összesen max. 25 MB. A fájlokat az ügyhöz kapcsolva, védett tárhelyen tároljuk.</p>
+              <label class="feltolto" id="feltolto">
+                <input type="file" id="fajlok" accept=".jpg,.jpeg,.png,.heic,.heif,.pdf,image/jpeg,image/png,image/heic,image/heif,application/pdf" multiple>
+                <span class="feltolto__szoveg"><strong>Fájlok kiválasztása</strong> vagy húzza ide őket</span>
+              </label>
+              <ul class="fajllista" id="fajllista"></ul>
+              <p class="hiba" data-hiba="fajlok" hidden></p>
+            </div>
+          </fieldset>
+
+          <fieldset class="blokk">
+            <legend class="blokk__cim"><span class="lepes">4</span> Nyilatkozatok</legend>
+            <div class="valasztok valasztok--oszlop">
+              <label class="valaszto"><input type="checkbox" name="el_nyilatkozat"> <span id="nyilatkozat-szoveg"></span> <span class="kotelezo">*</span></label>
+              <label class="valaszto"><input type="checkbox" name="el_adatkezeles"> <span>Elolvastam és elfogadom az <a href="https://radaway.hu/adatvedelmi-nyilatkozat" target="_blank" rel="noopener" id="adatkezeles-link">Adatkezelési tájékoztatót</a>.</span> <span class="kotelezo">*</span></label>
+              <label class="valaszto" id="aszf-sor" hidden><input type="checkbox" name="el_aszf"> <span>Elolvastam és elfogadom az <a href="#" target="_blank" rel="noopener" id="aszf-link">Általános Szerződési Feltételeket</a>.</span> <span class="kotelezo">*</span></label>
+            </div>
+            <p class="hiba" data-hiba="elfogadasok" hidden></p>
+          </fieldset>
+
+          <!-- Spamcsapda: embernek láthatatlan, üresen kell maradnia -->
+          <div class="csapda" aria-hidden="true">
+            <label for="weboldal">Weboldal</label>
+            <input id="weboldal" name="weboldal" type="text" tabindex="-1" autocomplete="off">
+          </div>
+
+          <div class="bekuldes">
+            <p class="hiba hiba--osszesito" id="osszesito-hiba" role="alert" hidden></p>
+            <button type="submit" class="gomb" id="kuldes-gomb">Bejelentés beküldése</button>
+            <p class="sugo"><span class="kotelezo">*</span> kötelező mező</p>
+          </div>
+        </div>
+      </form>
+
+    </div>
+
+
+  </div>
+</main>
+
+<!-- Beküldés ablak: töltés-animáció, majd a visszaigazolás -->
+<div class="ablak" id="ablak" hidden>
+  <div class="ablak__doboz" role="dialog" aria-modal="true" aria-labelledby="ablak-cim" tabindex="-1">
+
+    <div class="ablak__allapot" id="ablak-toltes">
+      <svg class="toltes" viewBox="0 0 120 120" aria-hidden="true">
+        <g class="toltes__nyil">
+          <path d="M52.01 105.30 A46 46 0 1 1 99.84 83.00" />
+          <path d="M99.84 72.00 L99.84 83.00 L109.36 77.50" />
+        </g>
+        <g class="toltes__fogaskerek">
+          <path d="M76.61 56.36 L82.78 56.85 L82.78 63.15 L76.61 63.64 L74.32 69.17 L78.34 73.88 L73.88 78.34 L69.17 74.32 L63.64 76.61 L63.15 82.78 L56.85 82.78 L56.36 76.61 L50.83 74.32 L46.12 78.34 L41.66 73.88 L45.68 69.17 L43.39 63.64 L37.22 63.15 L37.22 56.85 L43.39 56.36 L45.68 50.83 L41.66 46.12 L46.12 41.66 L50.83 45.68 L56.36 43.39 L56.85 37.22 L63.15 37.22 L63.64 43.39 L69.17 45.68 L73.88 41.66 L78.34 46.12 L74.32 50.83 Z" />
+          <circle cx="60" cy="60" r="7" />
+        </g>
+      </svg>
+      <h2 class="ablak__cim" id="ablak-cim">Bejelentés küldése…</h2>
+      <p class="ablak__szoveg" id="ablak-toltes-szoveg">Kérjük, ne zárja be az oldalt.</p>
+    </div>
+
+    <div class="ablak__allapot" id="ablak-siker" hidden>
+      <h2 class="ablak__cim">Köszönjük, bejelentését befogadtuk.</h2>
+      <div class="siker__azonosito">
+        <span class="siker__cimke">Bejelentésének azonosítója</span>
+        <span class="siker__kod" id="siker-kod"></span>
+      </div>
+      <p class="ablak__szoveg">Visszaigazoló e-mailt küldtünk a(z) <strong id="siker-email"></strong> címre. Ha nem találja, nézze meg a levélszemét mappát is. Ha kapcsolatba lép velünk, kérjük, hivatkozzon a fenti azonosítóra.</p>
+      <button type="button" class="gomb" id="uj-bejelentes">Rendben</button>
+    </div>
+
+  </div>
+</div>
+
+<footer class="lablec">
+  <div class="keret">Zuhanykabinszerviz</div>
+</footer>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
