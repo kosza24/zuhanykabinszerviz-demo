@@ -76,26 +76,21 @@
 
 
   // ═════════════════════════════════════════════════════════════════════════
-  // Beépítés típusa (Beüzemelés): csak a választott kártya méretmezői aktívak
+  // Beépítés típusa (Beüzemelés): csak a választott típus képe, szövege és méretmezői látszanak
   // ═════════════════════════════════════════════════════════════════════════
 
   function beepitesMeretekBeallit() {
     var valasztott = urlap.querySelector('input[name="beepites_tipusa"]:checked');
+    var ertekV = valasztott ? valasztott.value : null;
+    $$('.beepites-reszlet').forEach(function (panel) { panel.hidden = panel.getAttribute('data-panel') !== ertekV; });
     $$('.beepites__meretek').forEach(function (fs) {
-      var aktiv = !!valasztott && fs.getAttribute('data-beepites') === valasztott.value;
+      var aktiv = fs.getAttribute('data-beepites') === ertekV;
       fs.hidden = !aktiv;
       fs.disabled = !aktiv;
     });
   }
   $$('input[name="beepites_tipusa"]').forEach(function (r) {
     r.addEventListener('change', function () { hibaTorol('beepites_tipusa'); beepitesMeretekBeallit(); });
-  });
-  // A képre kattintva is kiválasztható a típus
-  $$('.beepites__kep').forEach(function (kep) {
-    kep.addEventListener('click', function () {
-      var r = kep.closest('.beepites').querySelector('input[name="beepites_tipusa"]');
-      if (r && !r.matches(':disabled')) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); }
-    });
   });
   urlap.addEventListener('reset', function () { setTimeout(beepitesMeretekBeallit, 0); });
 

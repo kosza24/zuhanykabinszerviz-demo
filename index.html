@@ -128,14 +128,17 @@
 
               <div class="mezo">
                 <span class="mezo__cim">Beépítés típusa <span class="kotelezo">*</span></span>
-                <div class="beepitesek">
-                <div class="beepites">
-                  <label class="beepites__fej">
-                    <input type="radio" name="beepites_tipusa" value="zuhanytálcára">
-                    <span class="beepites__nev">Beépítés zuhanytálcára</span>
-                  </label>
-                  <img class="beepites__kep" src="kepek/beepites-zuhanytalcara.jpg" alt="Zuhanytálca a sarokban, L1 és L2 méret jelölésével" width="900" height="675" loading="lazy">
-                  <p class="beepites__kerdes">Kérjük, mérje le és adja meg az L1 és L2 méretet.</p>
+                <div class="beepites-valaszto">
+                  <label class="beepites-gomb"><input type="radio" name="beepites_tipusa" value="zuhanytálcára"> <span>Zuhanytálcára</span></label>
+                  <label class="beepites-gomb"><input type="radio" name="beepites_tipusa" value="padkára"> <span>Padkára</span></label>
+                  <label class="beepites-gomb"><input type="radio" name="beepites_tipusa" value="burkolt/lejtett padlóra"> <span>Burkolt/lejtett padlóra</span></label>
+                </div>
+                <p class="hiba" data-hiba="beepites_tipusa" hidden></p>
+                <div class="beepites-reszlet" data-panel="zuhanytálcára" hidden>
+                  <img class="beepites__kep" src="kepek/beepites-zuhanytalcara.jpg" alt="Zuhanytálca a sarokban, L1 és L2 méret jelölésével" width="900" height="675">
+                  <div class="beepites-reszlet__szoveg">
+                    <p class="beepites-reszlet__cim">Beépítés zuhanytálcára</p>
+                    <p class="beepites__kerdes">Kérjük, mérje le és adja meg az L1 és L2 méretet.</p>
                   <p class="beepites__alcim">Méretek magyarázata:</p>
                   <ul class="beepites__magyarazat">
                     <li><strong>L1</strong> = zuhanytálca külső mérete, a saroktól a zuhanytálca külső széléig mérve (szélesség)</li>
@@ -153,15 +156,14 @@
                       <input id="meret-L2" name="meret_L2" data-meret="L2" type="text" inputmode="decimal" placeholder="pl. 90 cm">
                     </div>
                     </div>
-                  </fieldset>
+                    </fieldset>
+                  </div>
                 </div>
-                <div class="beepites">
-                  <label class="beepites__fej">
-                    <input type="radio" name="beepites_tipusa" value="padkára">
-                    <span class="beepites__nev">Beépítés padkára</span>
-                  </label>
-                  <img class="beepites__kep" src="kepek/beepites-padkara.jpg" alt="Padka a sarokban, PK1, PK2, PB1, PB2 és PSZ méret jelölésével" width="900" height="675" loading="lazy">
-                  <p class="beepites__kerdes">Kérjük, mérje le és adja meg a PK1, PK2, PB1, PB2 és PSZ méretet.</p>
+                <div class="beepites-reszlet" data-panel="padkára" hidden>
+                  <img class="beepites__kep" src="kepek/beepites-padkara.jpg" alt="Padka a sarokban, PK1, PK2, PB1, PB2 és PSZ méret jelölésével" width="900" height="530">
+                  <div class="beepites-reszlet__szoveg">
+                    <p class="beepites-reszlet__cim">Beépítés padkára</p>
+                    <p class="beepites__kerdes">Kérjük, mérje le és adja meg a PK1, PK2, PB1, PB2 és PSZ méretet.</p>
                   <p class="beepites__alcim">Méretek magyarázata:</p>
                   <ul class="beepites__magyarazat">
                     <li><strong>PK</strong> = padka külső mérete, a saroktól a padka külső széléig mérve.</li>
@@ -192,15 +194,14 @@
                       <input id="meret-PSZ" name="meret_PSZ" data-meret="PSZ" type="text" inputmode="decimal" placeholder="pl. 90 cm">
                     </div>
                     </div>
-                  </fieldset>
+                    </fieldset>
+                  </div>
                 </div>
-                <div class="beepites">
-                  <label class="beepites__fej">
-                    <input type="radio" name="beepites_tipusa" value="burkolt/lejtett padlóra">
-                    <span class="beepites__nev">Beépítés burkolt/lejtett padlóra</span>
-                  </label>
-                  <img class="beepites__kep" src="kepek/beepites-burkolt-lejtett-padlora.jpg" alt="Burkolt, lejtett padló a sarokban, Y1 és Y2 méret jelölésével" width="900" height="675" loading="lazy">
-                  <p class="beepites__kerdes">Kérjük, mérje le és adja meg az Y1 és Y2 méretet.</p>
+                <div class="beepites-reszlet" data-panel="burkolt/lejtett padlóra" hidden>
+                  <img class="beepites__kep" src="kepek/beepites-burkolt-lejtett-padlora.jpg" alt="Burkolt, lejtett padló a sarokban, Y1 és Y2 méret jelölésével" width="900" height="675">
+                  <div class="beepites-reszlet__szoveg">
+                    <p class="beepites-reszlet__cim">Beépítés burkolt/lejtett padlóra</p>
+                    <p class="beepites__kerdes">Kérjük, mérje le és adja meg az Y1 és Y2 méretet.</p>
                   <!-- Méretek magyarázata: a szöveg még nem érkezett meg -->
                   <fieldset class="beepites__meretek" data-beepites="burkolt/lejtett padlóra" disabled hidden>
                     <legend class="beepites__alcim">Mért méretek <span class="opcionalis">(ha meg tudja adni)</span></legend>
@@ -214,10 +215,9 @@
                       <input id="meret-Y2" name="meret_Y2" data-meret="Y2" type="text" inputmode="decimal" placeholder="pl. 90 cm">
                     </div>
                     </div>
-                  </fieldset>
+                    </fieldset>
+                  </div>
                 </div>
-                </div>
-                <p class="hiba" data-hiba="beepites_tipusa" hidden></p>
               </div>
 
               <div class="mezo">
