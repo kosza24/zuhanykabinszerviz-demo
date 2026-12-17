@@ -59,6 +59,8 @@
       fs.disabled = !aktiv;
     });
 
+    $$('[data-figyelem]').forEach(function (p) { p.hidden = p.getAttribute('data-figyelem') !== tipus; });
+
     $('#reszletek-cim').textContent = t.cim;
     $('#megjegyzes-csillag').hidden = !t.megjegyzesKotelezo;
     $('#nyilatkozat-szoveg').textContent = t.nyilatkozat;
@@ -70,6 +72,42 @@
       $('#nev').focus({ preventScroll: true });
       mezok.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
+  }
+
+
+  // ═════════════════════════════════════════════════════════════════════════
+  // Beépítés típusa (Beüzemelés): csak a választott kártya méretmezői aktívak
+  // ═════════════════════════════════════════════════════════════════════════
+
+  function beepitesMeretekBeallit() {
+    var valasztott = urlap.querySelector('input[name="beepites_tipusa"]:checked');
+    $$('.beepites__meretek').forEach(function (fs) {
+      var aktiv = !!valasztott && fs.getAttribute('data-beepites') === valasztott.value;
+      fs.hidden = !aktiv;
+      fs.disabled = !aktiv;
+    });
+  }
+  $$('input[name="beepites_tipusa"]').forEach(function (r) {
+    r.addEventListener('change', function () { hibaTorol('beepites_tipusa'); beepitesMeretekBeallit(); });
+  });
+  // A képre kattintva is kiválasztható a típus
+  $$('.beepites__kep').forEach(function (kep) {
+    kep.addEventListener('click', function () {
+      var r = kep.closest('.beepites').querySelector('input[name="beepites_tipusa"]');
+      if (r && !r.matches(':disabled')) { r.checked = true; r.dispatchEvent(new Event('change', { bubbles: true })); }
+    });
+  });
+  urlap.addEventListener('reset', function () { setTimeout(beepitesMeretekBeallit, 0); });
+
+  /** A választott beépítési típus a megadott méretekkel, egy szövegben – így a háttér változtatás nélkül menti
+   *  (a táblázat „Beépítés típusa” oszlopába és az e-mailekbe kerül). Pl. „zuhanytálcára – L1: 90 cm, L2: 85 cm” */
+  function beepitesSzoveg() {
+    var valasztott = mezoKeres('beepites_tipusa') && urlap.querySelector('input[name="beepites_tipusa"]:checked');
+    if (!valasztott) return '';
+    var fs = $('.beepites__meretek[data-beepites="' + valasztott.value + '"]');
+    var meretek = fs ? $$('input[data-meret]', fs).filter(function (i) { return i.value.trim(); })
+      .map(function (i) { return i.getAttribute('data-meret') + ': ' + i.value.trim(); }) : [];
+    return valasztott.value + (meretek.length ? ' – ' + meretek.join(', ') : '');
   }
 
 
@@ -222,6 +260,9 @@
     kotelezo('cim', 'Kérjük, adja meg a címet.');
 
     if (aktivTipus === 'javitas') kotelezo('hibaleiras', 'Kérjük, írja le a tapasztalt hibát.');
+    if (aktivTipus === 'beuzemeles' && !urlap.querySelector('input[name="beepites_tipusa"]:checked')) {
+      hibaMutat('beepites_tipusa', 'Kérjük, válassza ki a beépítés típusát.'); hibak.push('beepites_tipusa');
+    }
     if (t.megjegyzesKotelezo) kotelezo('megjegyzes', 'Kérjük, írja le röviden, miben segíthetünk.');
 
     var elfogadasOk = urlap.el_nyilatkozat.checked && urlap.el_adatkezeles.checked &&
@@ -259,7 +300,7 @@
       irsz: ertek('irsz'), varos: ertek('varos'), cim: ertek('cim'),
       megjegyzes: ertek('megjegyzes'),
       termekek: fd.get('termekek') || '',
-      beepites_tipusa: fd.get('beepites_tipusa') || '',
+      beepites_tipusa: beepitesSzoveg(),
       ellenorzo_lista: fd.getAll('ellenorzo_lista'),
       vizvezetek: fd.getAll('vizvezetek'),
       felmerendo: fd.get('felmerendo') || '',

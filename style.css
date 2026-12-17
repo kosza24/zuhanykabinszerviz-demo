@@ -269,3 +269,38 @@ body.ablak-nyitva { overflow: hidden; }
 .arlista__reszlet { margin: var(--space-1) 0 0; font-size: 12px; line-height: 20px; color: var(--gray-600); }
 .arlista__megjegyzes { margin: var(--space-2) 0 0; font-size: 12px; line-height: 20px; color: var(--gray-600); }
 .arlista__sorok + .arlista__megjegyzes { margin-top: 0; padding-top: var(--space-4); border-top: 1px solid var(--border); }
+
+/* ── Beépítés típusa: képes kártyák (Beüzemelés) ── */
+.beepitesek { display: grid; grid-template-columns: 1fr; gap: var(--space-4); }
+@media (min-width: 960px) { .beepitesek { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.beepites {
+  display: flex; flex-direction: column;
+  padding: var(--space-4); border: 1px solid var(--border); border-radius: var(--radius-md);
+  background: var(--surface); transition: border-color .15s, background-color .15s;
+}
+.beepites:hover { border-color: var(--ink); }
+.beepites:has(.beepites__fej input:checked) { border-color: var(--green-500); background: var(--green-50); box-shadow: inset 0 0 0 1px var(--green-500); }
+.beepites__fej { display: flex !important; gap: var(--space-2); align-items: flex-start; margin: 0 0 var(--space-3) !important; cursor: pointer; }
+.beepites__fej input { margin: 3px 0 0; flex-shrink: 0; width: 18px; height: 18px; accent-color: var(--green-600); }
+.beepites__fej:has(input:focus-visible) { box-shadow: var(--focus-ring); border-radius: var(--radius-sm); }
+.beepites__nev { font-size: 16px; line-height: 24px; font-weight: 600; }
+.beepites__kep {
+  display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: contain;
+  background: #e6e6e6; border-radius: var(--radius-sm); margin-bottom: var(--space-3); cursor: pointer;
+}
+.beepites__kerdes { margin: 0 0 var(--space-2); font-size: 14px; line-height: 22px; font-weight: 600; }
+.beepites__alcim { margin: 0 0 var(--space-1); padding: 0; font-size: 14px; line-height: 22px; font-weight: 600; }
+.beepites__magyarazat { margin: 0; padding-left: 18px; font-size: 14px; line-height: 22px; color: var(--ink-soft); }
+.beepites__magyarazat li + li { margin-top: var(--space-1); }
+.beepites__meretek { margin: var(--space-4) 0 0; padding: var(--space-4) 0 0; border: 0; border-top: 1px solid var(--divider); min-width: 0; }
+.beepites__racs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--space-3); }
+.mezo--meret { margin-bottom: var(--space-3); }
+
+/* ── Típusonkénti kiemelt tájékoztatás a 3. blokk alján ── */
+.figyelem {
+  margin: 0 0 var(--space-6); padding: var(--space-4) var(--space-6);
+  font-size: 15px; line-height: 24px; font-weight: 600;
+  background: var(--green-50); border-left: 4px solid var(--green-500); border-radius: var(--radius-md);
+}
+.beepites__meretek > legend { float: left; width: 100%; margin-bottom: var(--space-3); }
+.beepites__racs { clear: both; }

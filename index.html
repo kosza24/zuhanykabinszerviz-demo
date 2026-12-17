@@ -127,12 +127,97 @@
               </div>
 
               <div class="mezo">
-                <span class="mezo__cim">Beépítés típusa</span>
-                <div class="valasztok">
-                  <label class="valaszto"><input type="radio" name="beepites_tipusa" value="zuhanytálcára"> zuhanytálcára</label>
-                  <label class="valaszto"><input type="radio" name="beepites_tipusa" value="padkára"> padkára</label>
-                  <label class="valaszto"><input type="radio" name="beepites_tipusa" value="burkolt/lejtett padlóra"> burkolt/lejtett padlóra</label>
+                <span class="mezo__cim">Beépítés típusa <span class="kotelezo">*</span></span>
+                <div class="beepitesek">
+                <div class="beepites">
+                  <label class="beepites__fej">
+                    <input type="radio" name="beepites_tipusa" value="zuhanytálcára">
+                    <span class="beepites__nev">Beépítés zuhanytálcára</span>
+                  </label>
+                  <img class="beepites__kep" src="kepek/beepites-zuhanytalcara.jpg" alt="Zuhanytálca a sarokban, L1 és L2 méret jelölésével" width="900" height="675" loading="lazy">
+                  <p class="beepites__kerdes">Kérjük, mérje le és adja meg az L1 és L2 méretet.</p>
+                  <p class="beepites__alcim">Méretek magyarázata:</p>
+                  <ul class="beepites__magyarazat">
+                    <li><strong>L1</strong> = zuhanytálca külső mérete, a saroktól a zuhanytálca külső széléig mérve (szélesség)</li>
+                    <li><strong>L2</strong> = a zuhanytálca külső mérete, a saroktól a zuhanytálca külső széléig mérve (hosszúság)</li>
+                  </ul>
+                  <fieldset class="beepites__meretek" data-beepites="zuhanytálcára" disabled hidden>
+                    <legend class="beepites__alcim">Mért méretek <span class="opcionalis">(ha meg tudja adni)</span></legend>
+                    <div class="beepites__racs">
+                    <div class="mezo mezo--meret">
+                      <label for="meret-L1">L1</label>
+                      <input id="meret-L1" name="meret_L1" data-meret="L1" type="text" inputmode="decimal" placeholder="pl. 90 cm">
+                    </div>
+                    <div class="mezo mezo--meret">
+                      <label for="meret-L2">L2</label>
+                      <input id="meret-L2" name="meret_L2" data-meret="L2" type="text" inputmode="decimal" placeholder="pl. 90 cm">
+                    </div>
+                    </div>
+                  </fieldset>
                 </div>
+                <div class="beepites">
+                  <label class="beepites__fej">
+                    <input type="radio" name="beepites_tipusa" value="padkára">
+                    <span class="beepites__nev">Beépítés padkára</span>
+                  </label>
+                  <img class="beepites__kep" src="kepek/beepites-padkara.jpg" alt="Padka a sarokban, PK1, PK2, PB1, PB2 és PSZ méret jelölésével" width="900" height="675" loading="lazy">
+                  <p class="beepites__kerdes">Kérjük, mérje le és adja meg a PK1, PK2, PB1, PB2 és PSZ méretet.</p>
+                  <p class="beepites__alcim">Méretek magyarázata:</p>
+                  <ul class="beepites__magyarazat">
+                    <li><strong>PK</strong> = padka külső mérete, a saroktól a padka külső széléig mérve.</li>
+                    <li><strong>PB</strong> = padka belső mérete, a saroktól a padka belső széléig mérve.</li>
+                    <li><strong>PSZ</strong> = padka szélessége, vagyis a padka belső és külső széle közötti távolság.</li>
+                  </ul>
+                  <fieldset class="beepites__meretek" data-beepites="padkára" disabled hidden>
+                    <legend class="beepites__alcim">Mért méretek <span class="opcionalis">(ha meg tudja adni)</span></legend>
+                    <div class="beepites__racs">
+                    <div class="mezo mezo--meret">
+                      <label for="meret-PK1">PK1</label>
+                      <input id="meret-PK1" name="meret_PK1" data-meret="PK1" type="text" inputmode="decimal" placeholder="pl. 90 cm">
+                    </div>
+                    <div class="mezo mezo--meret">
+                      <label for="meret-PK2">PK2</label>
+                      <input id="meret-PK2" name="meret_PK2" data-meret="PK2" type="text" inputmode="decimal" placeholder="pl. 90 cm">
+                    </div>
+                    <div class="mezo mezo--meret">
+                      <label for="meret-PB1">PB1</label>
+                      <input id="meret-PB1" name="meret_PB1" data-meret="PB1" type="text" inputmode="decimal" placeholder="pl. 90 cm">
+                    </div>
+                    <div class="mezo mezo--meret">
+                      <label for="meret-PB2">PB2</label>
+                      <input id="meret-PB2" name="meret_PB2" data-meret="PB2" type="text" inputmode="decimal" placeholder="pl. 90 cm">
+                    </div>
+                    <div class="mezo mezo--meret">
+                      <label for="meret-PSZ">PSZ</label>
+                      <input id="meret-PSZ" name="meret_PSZ" data-meret="PSZ" type="text" inputmode="decimal" placeholder="pl. 90 cm">
+                    </div>
+                    </div>
+                  </fieldset>
+                </div>
+                <div class="beepites">
+                  <label class="beepites__fej">
+                    <input type="radio" name="beepites_tipusa" value="burkolt/lejtett padlóra">
+                    <span class="beepites__nev">Beépítés burkolt/lejtett padlóra</span>
+                  </label>
+                  <img class="beepites__kep" src="kepek/beepites-burkolt-lejtett-padlora.jpg" alt="Burkolt, lejtett padló a sarokban, Y1 és Y2 méret jelölésével" width="900" height="675" loading="lazy">
+                  <p class="beepites__kerdes">Kérjük, mérje le és adja meg az Y1 és Y2 méretet.</p>
+                  <!-- Méretek magyarázata: a szöveg még nem érkezett meg -->
+                  <fieldset class="beepites__meretek" data-beepites="burkolt/lejtett padlóra" disabled hidden>
+                    <legend class="beepites__alcim">Mért méretek <span class="opcionalis">(ha meg tudja adni)</span></legend>
+                    <div class="beepites__racs">
+                    <div class="mezo mezo--meret">
+                      <label for="meret-Y1">Y1</label>
+                      <input id="meret-Y1" name="meret_Y1" data-meret="Y1" type="text" inputmode="decimal" placeholder="pl. 90 cm">
+                    </div>
+                    <div class="mezo mezo--meret">
+                      <label for="meret-Y2">Y2</label>
+                      <input id="meret-Y2" name="meret_Y2" data-meret="Y2" type="text" inputmode="decimal" placeholder="pl. 90 cm">
+                    </div>
+                    </div>
+                  </fieldset>
+                </div>
+                </div>
+                <p class="hiba" data-hiba="beepites_tipusa" hidden></p>
               </div>
 
               <div class="mezo">
@@ -170,7 +255,7 @@
 
             <!-- Reklamáció -->
             <fieldset class="tipusresz" data-tipus="reklamacio" hidden disabled>
-              <p class="tajekoztato">A beküldés nem jelenti a garanciális jogosultság automatikus elismerését. Kérjük, írja le, amit tud, és lehetőség szerint csatoljon fényképet.</p>
+              <p class="tajekoztato">Az adatokat a következő módon kell megadni: pl. NÉV: Radaway Torrenta PDD 800x800, CIKKSZÁM: 131610-01-01. Ezek az adatok kiolvashatóak a vásárláskor kapott termék jótállási jegyéből.</p>
               <div class="racs">
                 <div class="mezo">
                   <label for="gyarto">Gyártó</label>
@@ -202,7 +287,6 @@
                 <textarea id="hibaleiras-j" name="hibaleiras" rows="4" required></textarea>
                 <p class="hiba" data-hiba="hibaleiras" hidden></p>
               </div>
-              <p class="tajekoztato">A javítási igény előzetes bejelentés. A pontos munkatartalom és költség egyeztetés alapján határozható meg.</p>
             </fieldset>
 
             <div class="mezo">
@@ -221,6 +305,12 @@
               <ul class="fajllista" id="fajllista"></ul>
               <p class="hiba" data-hiba="fajlok" hidden></p>
             </div>
+
+            <!-- Típusonkénti kiemelt tájékoztatás a blokk alján -->
+            <p class="figyelem" data-figyelem="beuzemeles" hidden>Amennyiben kiszálláskor derül ki, hogy a beépítés feltételei nem adottak, a kiszállással kapcsolatos díjak felszámításra kerülhetnek.</p>
+            <p class="figyelem" data-figyelem="felmeres" hidden>A helyszíni felmérés részleteiről a megadott elérhetőségen egyeztetünk.</p>
+            <p class="figyelem" data-figyelem="reklamacio" hidden>A bejelentés kivizsgálásra kerül. A beküldés önmagában nem jelent garanciális jogosultság-elismerést.</p>
+            <p class="figyelem" data-figyelem="javitas" hidden>A javítási igény előzetes bejelentés. A pontos munkatartalom és költség egyeztetés alapján határozható meg.</p>
           </fieldset>
 
           <fieldset class="blokk">
